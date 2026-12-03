@@ -24,7 +24,7 @@ laptops = [
 def count_available(items):
     count = MENU_MIN
     for item in items:
-        if item[2] == AVAILABLE:
+        if item[TYPE_LAPTOP] == AVAILABLE:
             count = count + 1
     return count
 
@@ -49,9 +49,9 @@ def menu():
 
 def go():
     choice = menu()
-    while choice != 0:
+    while choice != MENU_MIN:
 
-        if choice == 1:
+        if choice == TYPE_CAMERA:
             print("")
             print("==============================================")
             print("Add an item")
@@ -73,17 +73,17 @@ def go():
             else:
                 print("Invalid item type.")
 
-        elif choice == 2:
+        elif choice == TYPE_LAPTOP:
             print("")
             print("==============================================")
             print("Display available items")
             print("==============================================")
             for i in cameras:
-                if i[2] == AVAILABLE:
-                    print(i[0], i[1])
+                if i[TYPE_LAPTOP] == AVAILABLE:
+                    print(i[MENU_MIN], i[TYPE_CAMERA])
             for i in laptops:
-                if i[2] == AVAILABLE:
-                    print(i[0], i[1])
+                if i[TYPE_LAPTOP] == AVAILABLE:
+                    print(i[MENU_MIN], i[TYPE_LAPTOP])
 
         elif choice == 3:
             print("")
@@ -96,26 +96,26 @@ def go():
             item_type = int(input("Enter option to select item type >"))
             if item_type == TYPE_CAMERA:
                 for i in cameras:
-                    if i[2] == AVAILABLE:
-                        print(i[0], i[1])
+                    if i[TYPE_LAPTOP] == AVAILABLE:
+                        print(i[MENU_MIN], i[TYPE_CAMERA])
                 tag = input("Enter asset tag >")
                 due_date = input("Enter due date >")
                 for i in cameras:
-                    if i[0] == tag:
-                        if i[2] == AVAILABLE:
-                            i[2] = LOANED
+                    if i[MENU_MIN] == tag:
+                        if i[TYPE_LAPTOP] == AVAILABLE:
+                            i[TYPE_LAPTOP] = LOANED
                             i[3] = due_date
                             print("Camera", tag, "loaned out.")
             elif item_type == TYPE_LAPTOP:
                 for i in laptops:
-                    if i[2] == AVAILABLE:
-                        print(i[0], i[1])
+                    if i[TYPE_LAPTOP] == AVAILABLE:
+                        print(i[MENU_MIN], i[TYPE_LAPTOP])
                 tag = input("Enter asset tag >")
                 due_date = input("Enter due date >")
                 for i in laptops:
-                    if i[0] == tag:
-                        if i[2] == AVAILABLE:
-                            i[2] = LOANED
+                    if i[MENU_MIN] == tag:
+                        if i[TYPE_LAPTOP] == AVAILABLE:
+                            i[TYPE_LAPTOP] = LOANED
                             i[3] = due_date
                             print("Laptop", tag, "loaned out.")
             else:
@@ -133,21 +133,21 @@ def go():
             if item_type == TYPE_CAMERA:
                 tag = input("Enter asset tag >")
                 for i in cameras:
-                    if i[0] == tag:
-                        i[2] = AVAILABLE
+                    if i[MENU_MIN] == tag:
+                        i[TYPE_LAPTOP] = AVAILABLE
                         i[3] = ""
                         print("Camera", tag, "returned.")
             elif item_type == TYPE_LAPTOP:
                 tag = input("Enter asset tag >")
                 for i in laptops:
-                    if i[0] == tag:
-                        i[2] = AVAILABLE
+                    if i[MENU_MIN] == tag:
+                        i[TYPE_LAPTOP] = AVAILABLE
                         i[3] = ""
                         print("Laptop", tag, "returned.")
             else:
                 print("Invalid item type.")
 
-        elif choice == 5:
+        elif choice == MENU_MAX:
             print("Cameras available:", count_available(cameras)) 
             print("Laptops available:", count_available(laptops)) 
 
@@ -157,10 +157,6 @@ def go():
         choice = menu()
 
     print("Good bye.")
-
-
-def tag_unused():
-    return "___never___"
 
 
 go()
